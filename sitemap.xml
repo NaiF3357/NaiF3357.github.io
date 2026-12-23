@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url>
+<loc>https://naif3357.github.io/ar</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://naif3357.github.io/ar" />
+<xhtml:link rel="alternate" hreflang="en" href="https://naif3357.github.io/en" />
+</url>
+<url>
+<loc>https://naif3357.github.io/ar/projects/wali-alahd-floods</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://naif3357.github.io/ar/projects/wali-alahd-floods" />
+<xhtml:link rel="alternate" hreflang="en" href="https://naif3357.github.io/en/projects/wali-alahd-floods" />
+<lastmod>2026-12-22</lastmod>
+</url>
+<url>
+<loc>https://naif3357.github.io/ar/projects/pipelines</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://naif3357.github.io/ar/projects/pipelines" />
+<xhtml:link rel="alternate" hreflang="en" href="https://naif3357.github.io/en/projects/pipelines" />
+<lastmod>2026-12-22</lastmod>
+</url>
+<url>
+<loc>https://naif3357.github.io/ar/projects/sanddrift</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://naif3357.github.io/ar/projects/sanddrift" />
+<xhtml:link rel="alternate" hreflang="en" href="https://naif3357.github.io/en/projects/sanddrift" />
+<lastmod>2026-12-16</lastmod>
+</url>
+</urlset>

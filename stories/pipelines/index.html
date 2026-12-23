@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حيث يمرّ الأنبوب</title>
+<meta name="description" content="دراسة مكانية تفاعلية للمخاطر الطبيعية على خطي أنابيب شرق–غرب وشيبة–بقيق في المملكة العربية السعودية. نايف فوزان الشريف، نظم المعلومات الجغرافية.">
+<meta name="claude:search" content="قصة تفاعلية بالتمرير عن المخاطر الطبيعية على خطي أنابيب في السعودية: شرق–غرب وشيبة–بقيق. تطير الكاميرا من خريطة المملكة عبر الغيوم إلى خمس محطات بتضاريس حقيقية ثلاثية الأبعاد: الدهناء، ورمال شيبة، ووادٍ كبير يقطع الخط، ومنحدرات الحجاز، والسبخات. ثم خريطة الخطر النهائية والأولويات والتوصيات. على طريقة قصص ناشونال جيوغرافيك.">
+<meta property="og:title" content="حيث يمرّ الأنبوب">
+<meta property="og:description" content="دراسة مكانية تفاعلية للمخاطر الطبيعية على خطي أنابيب في المملكة العربية السعودية. نايف فوزان الشريف.">
+<meta property="og:image" content="https://naif3357.github.io/pipelines/share.jpg">
+<meta property="og:url" content="https://naif3357.github.io/pipelines/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="lenis.css">
+<style>@font-face{font-family:"Noto Kufi Arabic";font-weight:100 900;font-display:swap;src:url(kufi-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}@font-face{font-family:"Noto Kufi Arabic";font-weight:100 900;font-display:swap;src:url(kufi-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2012-206F,U+20AC,U+2122,U+2212}@font-face{font-family:"Noto Naskh Arabic";font-weight:400;font-display:swap;src:url(naskh-arabic-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}@font-face{font-family:"Noto Naskh Arabic";font-weight:400;font-display:swap;src:url(naskh-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2012-206F,U+20AC,U+2122,U+2212}@font-face{font-family:"Noto Naskh Arabic";font-weight:600;font-display:swap;src:url(naskh-arabic-600.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}@font-face{font-family:"Noto Naskh Arabic";font-weight:600;font-display:swap;src:url(naskh-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2012-206F,U+20AC,U+2122,U+2212}</style>
+<style>
+:root{color-scheme:dark;--ink:#f6f0e4;--muted:#c3c6c4;--night:#060e17;--gold:#ecc27c;--burnt:#d9592f;--water:#6cc4ee;--green:#9fd08a;
+  --vh:#d2352b;--h:#ee8449;--m:#f0c75e;--l:#6fb27a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--night);color:var(--ink);overflow-x:clip}
+body{font:18px/1.8 "Noto Naskh Arabic","Traditional Arabic",serif}
+h1,h2,h3,.big,.k,.lab,.kufi{font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+/* fixed stage */
+#sky,#gl,#veil,#clouds,#labels,#shade{position:fixed;inset:0}
+#sky{z-index:0}
+#gl{z-index:1;width:100%;height:100%;display:block}
+#shade{z-index:2;pointer-events:none;background:linear-gradient(270deg,rgba(6,12,18,.93),rgba(6,12,18,.84) 32%,rgba(6,12,18,.45) 48%,rgba(6,12,18,0) 68%);opacity:0}
+#veil{z-index:3;pointer-events:none;opacity:0}
+#dusk{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(8,22,36,.84),rgba(8,22,36,.6))}
+#clouds{z-index:4;pointer-events:none;overflow:hidden}
+#clouds img{position:absolute;left:0;top:0;width:max(150vw,185vh);max-width:none;will-change:transform,opacity}
+#labels{z-index:2;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;white-space:nowrap;font-size:15px;font-weight:500;color:#fff;text-shadow:0 0 3px #000,0 0 7px #000,0 1px 12px #000;opacity:0;transition:opacity .45s;padding-bottom:12px}
+.lab.on{opacity:1}
+.lab b{font-weight:800;font-size:15px}
+.lab::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:10px;background:#fff}
+.lab.city{padding-bottom:0;font-weight:400;opacity:0}.lab.city.on{opacity:.92}
+.lab.city::after{display:none}
+#loader{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--night);transition:opacity .9s;text-align:center}
+#loader b{display:block;font:900 clamp(60px,12vw,110px)/1 "Noto Kufi Arabic",sans-serif;font-variant-numeric:tabular-nums}
+#loader p{margin:10px 0 0;color:var(--muted);font-size:15px}
+/* story */
+#story{position:relative;z-index:5}
+section{min-height:122vh;display:flex;align-items:center;padding:0 7vw}
+section.tall{min-height:165vh}
+section.c{justify-content:center;text-align:center}
+.glass{width:min(420px,100%);background:rgba(9,15,20,.74);padding:26px 28px 24px;border-radius:4px}
+.bare{width:min(450px,100%);text-shadow:0 2px 16px #000c,0 0 3px #0008}
+.k{font-size:14px;font-weight:500;color:var(--gold);margin:0 0 8px}
+.big{display:block;font-size:clamp(60px,8.6vw,110px);line-height:1.02;font-weight:900;margin:0 0 12px}
+.big bdi{direction:ltr;unicode-bidi:isolate;font-variant-numeric:lining-nums}
+.big small{font-size:.27em;font-weight:500;margin-inline-start:10px;white-space:nowrap}
+.glass p,.bare p{margin:0 0 8px}
+.note{font-size:14.5px;line-height:1.75;color:var(--muted);margin-top:12px!important}
+.glass .note{border-top:1px solid #ffffff24;padding-top:10px}
+h1{font-size:clamp(44px,8.4vw,110px);line-height:1.12;font-weight:900;margin:0 0 20px;text-shadow:0 4px 34px #0009;text-wrap:balance}
+h2.ch{font-size:clamp(40px,7.4vw,96px);line-height:1.15;font-weight:900;margin:0;text-shadow:0 4px 34px #000b;text-wrap:balance}
+.sub{font-size:20px;max-width:620px;margin:0 auto;text-shadow:0 2px 14px #000b}
+.chs{display:inline-block;margin-top:20px;font-size:21px;background:rgba(9,15,20,.72);padding:6px 20px;border-radius:4px}
+.intro{font-size:clamp(21px,2.4vw,27px);max-width:620px;margin:0 auto 14px;color:#d5dce0;line-height:1.75}
+.hint{font:500 13px "Noto Kufi Arabic",sans-serif;color:#9fb0bc;margin-top:48px}
+.hint::after{content:"";display:block;width:1px;height:46px;background:linear-gradient(#9fb0bc,transparent);margin:12px auto 0}
+.w3{display:grid;gap:16px;margin:4px 0 6px}
+.w3 div{display:grid;grid-template-columns:4.4em 1fr;align-items:baseline;gap:14px}
+.w3 b{font:900 44px/1 "Noto Kufi Arabic",sans-serif;direction:ltr;text-align:right}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14.5px;margin-top:10px}
+.leg span::before{content:"";display:inline-block;width:16px;height:5px;border-radius:2px;margin-inline-end:7px;vertical-align:3px;background:var(--c)}
+.prio{list-style:none;margin:0;padding:0;counter-reset:p}
+.prio li{counter-increment:p;display:grid;grid-template-columns:1.3em 1fr auto;gap:12px;padding:7px 0;border-bottom:1px solid #ffffff1f;align-items:baseline}
+.prio li::before{content:counter(p);font:900 19px "Noto Kufi Arabic",sans-serif;color:var(--gold)}
+.prio span{color:var(--muted);font-size:15px}
+.wide{width:min(1120px,100%)}
+.wide .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 30px;margin-bottom:10px}
+.sum{margin:0}.sum b{font:900 40px/1 "Noto Kufi Arabic",sans-serif;margin-inline-end:6px}
+section.pin{align-items:flex-start;min-height:210vh;justify-content:center}
+.pin .wide{position:sticky;top:var(--ptop,40vh)}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin-top:12px;min-height:44px}
+.row button{font:500 14px "Noto Kufi Arabic",sans-serif;color:var(--ink);background:#ffffff1c;border:0;border-radius:4px;min-height:44px;padding:6px 16px;margin-inline-start:8px;cursor:pointer;transition:background-color .2s,transform .16s}
+.row button:hover{background:#ffffff33}.row button:active{transform:scale(.97)}.row button[hidden]{display:none}
+.bandbox{background:rgba(9,15,20,.8);border-radius:4px;padding:20px 22px}
+.band+.band{margin-top:18px}
+.band .ends{display:flex;justify-content:space-between;font-size:14.5px;color:var(--muted);margin-bottom:5px}
+.band .ends b{color:var(--ink);font-weight:600}
+.cells i:hover{filter:brightness(1.25)}
+.cells{display:flex;height:38px;gap:1px;cursor:pointer;touch-action:pan-y}
+.cells i{flex:var(--w) 1 0;background:var(--c)}
+.cells i.on{outline:2px solid #fff;outline-offset:1px;position:relative;z-index:1}
+#pick{margin:0;font-size:16.5px;flex:1 1 320px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 56px;width:min(1040px,100%);text-align:right}
+.two h2{font-size:clamp(28px,3.4vw,42px);line-height:1.3;margin:0 0 12px;font-weight:900}
+.two ul{margin:0;padding-inline-start:20px;font-size:17px}.two li{margin-bottom:8px}
+.end{flex-direction:column}
+.credits{font-size:15px;color:var(--muted);max-width:780px;margin:44px auto 0;line-height:2}
+@media(max-width:700px){
+  body{font-size:17px}
+  section{padding:0 5vw;align-items:flex-end;padding-bottom:9vh}section.c{align-items:center;padding-bottom:0}section.pin{align-items:flex-start;padding-bottom:0}.sum b{font-size:30px}.sum{font-size:16px;line-height:1.6}.row{min-height:116px;align-content:flex-start}#pick{flex-basis:100%;font-size:15.5px}
+  .glass,.bare{width:100%}.glass{padding:20px}.bare{background:rgba(9,15,20,.66);padding:20px;border-radius:4px}
+  #shade{background:linear-gradient(0deg,rgba(6,12,18,.7),rgba(6,12,18,0) 60%)}
+  .cells{height:40px;gap:0}.bandbox{padding:16px 14px}.lab{font-size:13px}.lab b{font-size:13px}
+}
+
+body.plain .band,body.plain .row{display:none}.by{margin:14px 0 0;font-size:16.5px;color:#dfe2de}.scope{margin:10px 0 0!important}.row button:disabled{opacity:.4;cursor:default}.row span{display:flex;flex-wrap:wrap;gap:8px}.row button{margin:0!important}
+.hint{color:#cdd6db;font-size:14.5px}
+.note{color:#dfe2de;font-size:15.5px}
+/* chapters */
+#prog{position:fixed;inset:auto 0 0;z-index:7;display:flex;gap:10px;padding:26px 7vw 10px;background:linear-gradient(transparent,rgba(6,12,18,.82) 45%);pointer-events:none}
+#prog button{flex:1;pointer-events:auto;min-height:44px;padding:0;border:0;background:none;color:#c9cfd2;font:500 14px/1.4 "Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif;text-align:start;cursor:pointer;position:relative;transition:color .2s}
+#prog button::before,#prog i{content:"";position:absolute;inset:0 0 auto;height:3px;border-radius:2px;background:#ffffff3d}#prog i{background:var(--gold);transform:scaleX(0);transform-origin:right}
+#prog button[aria-current]{color:#fff;font-weight:800}
+@media(hover:hover){#prog button:hover{color:#fff}}
+/* figures and words that explain themselves */
+.big button,.sum button,.w3 button{all:unset;cursor:pointer;direction:ltr;unicode-bidi:isolate;text-decoration:underline dotted 2px #ecc27ccc;text-underline-offset:.16em}
+.sum button{text-underline-offset:.22em}
+.word{all:unset;cursor:pointer;border-bottom:1.5px dotted var(--gold)}
+:is(button,a,.cells,[tabindex="0"]):focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:3px}section:focus{outline:0}
+#why{width:min(520px,calc(100vw - 28px));max-height:min(78vh,640px);overflow:auto;margin:auto auto 84px 7vw;padding:26px 28px;border:0;border-radius:6px;background:#0e1820;color:var(--ink);box-shadow:0 20px 70px #000b;overscroll-behavior:contain}
+#why::backdrop{background:rgba(4,8,12,.5)}
+#why h3{margin:0 0 4px;padding-inline-end:44px;font-size:21px;line-height:1.5}#why dl{margin:14px 0 0}#why dt{font-size:14.5px;color:var(--gold);margin-top:12px}#why dd{margin:2px 0 0;font-size:17px;line-height:1.8}#why .calc{direction:ltr;text-align:right;font:600 17px/1.7 "Noto Kufi Arabic",sans-serif}#why p{margin:8px 0 0}
+#why .x{position:absolute;top:14px;left:14px;width:44px;height:44px;border:0;border-radius:4px;background:#ffffff14;color:var(--ink);font:400 24px/1 sans-serif;cursor:pointer}
+.act{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}.act :is(button,a){font:500 16px "Noto Kufi Arabic",sans-serif;color:var(--ink);background:rgba(9,15,20,.72);border:1px solid #ffffff4d;border-radius:4px;min-height:48px;padding:9px 22px;cursor:pointer;text-decoration:none;transition:background-color .2s,transform .16s}.act .go{background:var(--ink);color:#10181f;border-color:var(--ink)}.act :is(button,a):active{transform:scale(.97)}
+body.plain{background:var(--night) url(overview.jpg) center/cover fixed}body.plain #prog,body.plain #clouds,body.plain #dusk,body.plain #gl{display:none}body.plain section{min-height:0;padding-block:34px}body.plain #story{background:rgba(6,12,18,.82)}.why3d{margin:0;padding:18px 7vw;color:var(--gold)}
+@media(max-width:700px){
+  #prog{inset:0 0 auto;gap:5px;padding:8px 10px 16px;background:linear-gradient(rgba(6,12,18,.88) 60%,transparent)}#prog button{font-size:12px;padding-top:6px;min-height:44px;text-align:center}
+  #why{margin:auto auto 14px;padding:22px 20px}.lab.city{font-size:13px}
+}
+</style>
+
+<div id="sky"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="shade"></div>
+<div id="labels" aria-hidden="true"></div>
+<div id="veil"></div>
+<div id="clouds" aria-hidden="true"><img src="cloud0.webp" alt=""><img src="cloud1.webp" alt=""><img src="cloud2.webp" alt=""><img src="cloud0.webp" alt=""><img src="cloud1.webp" alt=""></div>
+<div id="dusk"></div>
+<div id="loader" role="status"><div><b id="lp">0%</b><p id="lm">جارٍ تحميل الخريطة</p></div></div>
+
+<main id="story">
+
+<section class="c" data-k="title"><div>
+  <h1>حيث يمرّ الأنبوب</h1>
+  <p class="sub">تقييم مكاني للمخاطر الطبيعية على خطي أنابيب شرق–غرب وشيبة–بقيق باستخدام نظم المعلومات الجغرافية</p>
+  <p class="by">نايف فوزان الشريف · جامعة أم القرى · نظم المعلومات الجغرافية</p>
+  <div class="act"><button type="button" class="go" data-go="night">عرض الدراسة</button><button type="button" data-go="final">عرض النتائج</button></div>
+</div></section>
+
+<section class="c" data-k="night"><div>
+  <p class="intro">يمتد خطّا أنابيب شرق–غرب وشيبة–بقيق مسافة 1,853 كم عبر بيئات طبيعية متباينة، من الربع الخالي إلى ساحل البحر الأحمر.</p>
+  <p class="intro">تتناول هذه الدراسة المخاطر الطبيعية على امتداد المسارين، وتحدد القطاعات ذات الأولوية.</p>
+  <p class="hint">يمكن الضغط على أي رقم أو مصطلح تحته نقاط لعرض مصدره أو تعريفه</p>
+</div></section>
+
+<section class="tall" data-k="ew"><div class="bare">
+  <p class="k">خط شرق–غرب</p>
+  <span class="big"><button type="button" data-src="ew" aria-haspopup="dialog" aria-label="1,212: المصدر وطريقة الحساب">1,212</button><small>كم</small></span>
+  <p>طول المسار من بقيق شرقاً إلى ينبع على ساحل البحر الأحمر، ويعبر نفود الدهناء وهضبة نجد وجبال الحجاز.</p>
+  <p class="note">المسار مستخرج من بيانات OpenStreetMap المفتوحة، ومعروض بمقياس عام. الارتفاعات في هذه الخريطة مضخّمة 22 مرة.</p>
+</div></section>
+
+<section class="tall" data-k="sh"><div class="bare">
+  <p class="k">خط شيبة–بقيق</p>
+  <span class="big"><button type="button" data-src="sh" aria-haspopup="dialog" aria-label="641.5: المصدر وطريقة الحساب">641.5</button><small>كم</small></span>
+  <p>طول المسار من شيبة في الربع الخالي إلى بقيق شمالاً، ويمر في جزئه الأوسط بنطاق من السبخات القريبة من الساحل.</p>
+</div></section>
+
+<section data-k="ask"><div class="glass">
+  <p class="k">منهجية الدراسة</p>
+  <span class="big"><button type="button" data-src="segs" aria-haspopup="dialog" aria-label="185: المصدر وطريقة الحساب">185</button><small>قطاعاً</small></span>
+  <p>قُسّم المساران إلى <button type="button" class="word" data-word="segment" aria-haspopup="dialog">قطاعات</button> طول كل منها 10 كم، وقُيّم كل قطاع وفق أربعة معايير: الغطاء الرملي وحركة الكثبان، وأحواض الأودية العابرة، والانحدار، ونسبة السبخات.</p>
+  <p class="note">مصادر البيانات: <button type="button" class="word" data-word="dem" aria-haspopup="dialog">نموذج الارتفاع الرقمي (DEM)</button> من كوبرنيكوس بدقة 30 م، وقاعدة HydroSHEDS للأودية، ومرئيات القمر الصناعي <button type="button" class="word" data-word="s2" aria-haspopup="dialog">سنتينل-2</button> للرمال والسبخات، و<button type="button" class="word" data-word="era5" aria-haspopup="dialog">بيانات ERA5</button> الساعية للرياح لمدة عشر سنوات.</p>
+</div></section>
+
+<section data-k="weights"><div class="glass">
+  <p class="k">أوزان المؤشر المركب</p>
+  <div class="w3">
+    <div><b><button type="button" data-src="w" aria-haspopup="dialog" aria-label="54%: المصدر وطريقة الحساب">54%</button></b><span>السيول</span></div>
+    <div><b><button type="button" data-src="w" aria-haspopup="dialog" aria-label="30%: المصدر وطريقة الحساب">30%</button></b><span>الرمال</span></div>
+    <div><b><button type="button" data-src="w" aria-haspopup="dialog" aria-label="16%: المصدر وطريقة الحساب">16%</button></b><span>التضاريس</span></div>
+  </div>
+  <p class="note">تُحدَّد فئة القطاع بأعلى درجة خطر مسجلة فيه، ثم تُرتَّب القطاعات داخل الفئة <button type="button" class="word" data-word="index" aria-haspopup="dialog">بالمؤشر المركب</button>. حُسبت الأوزان بأسلوب <button type="button" class="word" data-word="ahp" aria-haspopup="dialog">التحليل الهرمي (AHP)</button> <button type="button" class="word" data-word="cr" aria-haspopup="dialog">بنسبة اتساق</button> 0.008، وهي ضمن الحد المقبول (أقل من 0.10).</p>
+</div></section>
+
+<section class="c" data-k="sandT"><div><h2 class="ch">حيث تعبر الرمال</h2><p class="sub chs">خطر زحف الرمال في نفود الدهناء</p></div></section>
+
+<section data-k="dahna"><div class="bare">
+  <p class="k">الدهناء، من كيلو 200 إلى 220</p>
+  <span class="big"><button type="button" data-src="mob" aria-haspopup="dialog" aria-label="83%: المصدر وطريقة الحساب">83%</button></span>
+  <p>نسبة مواقع القياس التي سُجلت فيها حركة للكثبان. ويضم هذا النطاق القطاع الأول في ترتيب الأولوية على خط شرق–غرب، من كيلو 200 إلى 210.</p>
+  <p class="note">قيست الحركة بمقارنة مرئيتين لشتاء 2021 وشتاء 2025 في 6 مواقع لكل قطاع. الارتفاعات مضخّمة 6 مرات.</p>
+</div></section>
+
+<section class="tall" data-k="drift"><div class="glass">
+  <p class="k">معدل حركة الكثبان واتجاهها</p>
+  <span class="big"><button type="button" data-src="rate" aria-haspopup="dialog" aria-label="4.2: المصدر وطريقة الحساب">4.2</button><small>متر في السنة</small></span>
+  <p>معدل حركة الكثبان من كيلو 200 إلى 210، باتجاه 149 درجة. ويتوافق ذلك مع الاتجاه المحصّل لنقل الرمال بالرياح في القطاع نفسه، وهو 153 درجة.</p>
+  <p class="note">يُقدَّر خطأ القياس بنحو 3 م. الخطوط المتحركة عرض توضيحي مبني على طبقة الرمل واتجاه الكثبان المقاس، وليس محاكاة فيزيائية.</p>
+</div></section>
+
+<section class="c" data-k="seaT"><div><h2 class="ch">بحرٌ من رمل</h2><p class="sub chs">خطر زحف الرمال على خط شيبة–بقيق</p></div></section>
+
+<section class="tall" data-k="shaybah"><div class="bare">
+  <p class="k">خط شيبة، من كيلو 140 إلى 150</p>
+  <span class="big"><button type="button" data-src="rate2" aria-haspopup="dialog" aria-label="7.6: المصدر وطريقة الحساب">7.6</button><small>متر في السنة</small></span>
+  <p>معدل حركة الكثبان، وقد سُجلت الحركة في جميع مواقع القياس بالقطاع. وتقع أول 240 كم من المسار كاملة ضمن فئة الخطر العالي جداً، بغطاء رملي يتراوح بين 51% و100%.</p>
+  <p class="note">الخطوط المتحركة عرض توضيحي مبني على طبقة الرمل واتجاه الكثبان المقاس (178 درجة)، وليس محاكاة فيزيائية. الارتفاعات مضخّمة 6 مرات.</p>
+</div></section>
+
+<section class="c" data-k="valT"><div><h2 class="ch">حين يقطع الوادي الأنبوب</h2><p class="sub chs">خطر السيول عند تقاطع المسار مع الأودية</p></div></section>
+
+<section data-k="valley"><div class="bare">
+  <p class="k">غرب نجد، من كيلو 980 إلى 990</p>
+  <span class="big"><button type="button" data-src="basin" aria-haspopup="dialog" aria-label="15,882: المصدر وطريقة الحساب">15,882</button><small>كم²</small></span>
+  <p>مساحة <button type="button" class="word" data-word="basin" aria-haspopup="dialog">حوض التصريف</button> للوادي العابر في هذا القطاع، وهو أكبر حوض تصريف يقطع مسار خط شرق–غرب.</p>
+  <p class="note">مساحة الحوض من قاعدة HydroSHEDS. الارتفاعات مضخّمة 5 مرات.</p>
+</div></section>
+
+<section class="tall" data-k="flow"><div class="glass">
+  <p class="k">الأودية الرئيسة</p>
+  <span class="big"><button type="button" data-src="nine" aria-haspopup="dialog" aria-label="9: المصدر وطريقة الحساب">9</button><small>قطاعات</small></span>
+  <p>على خط شرق–غرب تعبرها أودية تبلغ مساحة حوض كل منها 1,000 كم² أو أكثر، وصُنّفت جميعها ضمن فئة الخطر العالي جداً.</p>
+  <p class="note">تتبع الحركة الضوئية <button type="button" class="word" data-word="flowdir" aria-haspopup="dialog">اتجاه الجريان (Flow Direction)</button> المشتق من نموذج الارتفاع الرقمي. عرض توضيحي مبني على طبقة اتجاه الجريان، وليس محاكاة فيزيائية.</p>
+</div></section>
+
+<section class="c" data-k="slopeT"><div><h2 class="ch">الجدار قبل البحر</h2><p class="sub chs">خطر الانحدارات الشديدة في جبال الحجاز</p></div></section>
+
+<section data-k="slope"><div class="bare">
+  <p class="k">جبال الحجاز، من كيلو 1100 إلى 1110</p>
+  <span class="big"><button type="button" data-src="slope" aria-haspopup="dialog" aria-label="46.5°: المصدر وطريقة الحساب">46.5°</button></span>
+  <p>أقصى انحدار مسجل على مسار خط شرق–غرب. ويبلغ فرق الارتفاع ضمن نطاق التحليل في هذا القطاع 1,727 م.</p>
+  <p class="note">حُسب الانحدار على امتداد المسار من نموذج الارتفاع الرقمي. الارتفاعات مضخّمة مرتين.</p>
+</div></section>
+
+<section class="tall" data-k="steep"><div class="glass">
+  <p class="k">نطاق الانحدارات الشديدة</p>
+  <span class="big"><button type="button" data-src="eleven" aria-haspopup="dialog" aria-label="11: المصدر وطريقة الحساب">11</button><small>قطاعاً متتالياً</small></span>
+  <p>من كيلو 1050 إلى 1160، يبلغ أقصى انحدار في كل منها 30 درجة أو أكثر.</p>
+  <div class="leg"><span style="--c:#d9432d">30 درجة فأكثر</span><span style="--c:#efa24a">من 15 إلى 30</span></div>
+  <p class="note">تقتصر طبقة الانحدار المعروضة على نطاق التحليل، وهو 5 كم على جانبي المسار.</p>
+</div></section>
+
+<section class="c" data-k="saltT"><div><h2 class="ch">أرضٌ من ملح</h2><p class="sub chs">خطر السبخات على خط شيبة–بقيق</p></div></section>
+
+<section class="tall" data-k="sabkha"><div class="bare">
+  <p class="k">خط شيبة، من كيلو 430 إلى 440</p>
+  <span class="big"><button type="button" data-src="salt" aria-haspopup="dialog" aria-label="19%: المصدر وطريقة الحساب">19%</button></span>
+  <p>نسبة السبخات في القطاع، وهي أعلى نسبة على المسار. و<button type="button" class="word" data-word="sabkha" aria-haspopup="dialog">السبخة</button> تربة ملحية رطبة تهيئ ظروفاً ملائمة لتآكل المعادن، مما يستدعي إعطاء الأولوية لفحص الطلاء ونظام الحماية من التآكل.</p>
+  <p class="note">تظهر السبخات باللون الفاتح، وهي مصنفة من مرئيات سنتينل-2 ضمن نطاق التحليل فقط. الارتفاعات مضخّمة 6 مرات.</p>
+</div></section>
+
+<section class="tall pin" data-k="final"><div class="wide bandbox">
+  <div class="head"><p class="sum"><b><button type="button" data-src="vh" aria-haspopup="dialog" aria-label="42: المصدر وطريقة الحساب">42</button></b> قطاعاً من أصل 185 ضمن فئة الخطر العالي جداً: 13 على خط شرق–غرب، و29 على خط شيبة–بقيق.</p>
+    <div class="leg"><span style="--c:var(--vh)">عالٍ جداً</span><span style="--c:var(--h)">عالٍ</span><span style="--c:var(--m)">متوسط</span><span style="--c:var(--l)">منخفض</span></div></div>
+  <div class="band"><div class="ends"><span>بقيق</span><b>شرق–غرب</b><span>ينبع</span></div><div class="cells" id="bEW" tabindex="0" role="slider" aria-label="قطاعات خط شرق–غرب" aria-valuemin="1" aria-valuemax="121" aria-valuenow="1"></div></div>
+  <div class="band"><div class="ends"><span>شيبة</span><b>شيبة–بقيق</b><span>بقيق</span></div><div class="cells" id="bSH" tabindex="0" role="slider" aria-label="قطاعات خط شيبة–بقيق" aria-valuemin="1" aria-valuemax="64" aria-valuenow="1"></div></div>
+  <p class="note scope">التقييم يخص البيئة المحيطة لا حالة الأنبوب.</p>
+  <div class="row"><p id="pick" aria-live="polite"></p><span><button id="pv" hidden>القطاع السابق</button><button id="nx" hidden>القطاع التالي</button><button id="go3d" hidden>عرض التضاريس</button><button id="back" hidden>الخريطة كاملة</button></span></div>
+</div></section>
+
+<section data-k="prio"><div class="glass" style="width:min(470px,100%)">
+  <p class="k">القطاعات ذات الأولوية القصوى على خط شرق–غرب</p>
+  <ol class="prio">
+    <li>من كيلو 200 إلى 210<span>رمال</span></li>
+    <li>من كيلو 1140 إلى 1150<span>سيول</span></li>
+    <li>من كيلو 220 إلى 230<span>رمال</span></li>
+    <li>من كيلو 1050 إلى 1060<span>سيول</span></li>
+    <li>من كيلو 610 إلى 620<span>سيول</span></li>
+  </ol>
+  <p class="note">رُتبت القطاعات بحسب فئة الخطر أولاً، ثم بقيمة <button type="button" class="word" data-word="index" aria-haspopup="dialog">المؤشر المركب</button> داخل الفئة.</p>
+</div></section>
+
+<section data-k="trust"><div class="bare">
+  <p class="k"><button type="button" class="word" data-word="sens" aria-haspopup="dialog">تحليل الحساسية</button></p>
+  <span class="big"><button type="button" data-src="sens" aria-haspopup="dialog" aria-label="1,000: المصدر وطريقة الحساب">1,000</button><small>محاكاة</small></span>
+  <p>أُعيد التصنيف 1,000 مرة مع تغيير عتباته عشوائياً. وحافظت القطاعات على فئاتها في 93% من مرات المحاكاة في المتوسط على خط شرق–غرب، و88% على خط شيبة–بقيق.</p>
+  <p class="note">تقع بعض القطاعات قرب الحد الفاصل بين فئتين، ومنها القطاع من كيلو 220 إلى 230 في الدهناء، الذي حافظ على فئته في 52% من مرات المحاكاة.</p>
+</div></section>
+
+<section class="c" data-k="recs"><div class="two">
+  <div class="glass" style="width:auto"><h2>التوصيات</h2><ul>
+    <li>زحف الرمال: إنشاء مصدات للرمال، وإزالتها دورياً، ورصد حركة الكثبان سنوياً.</li>
+    <li>السيول: التحقق من عمق الدفن والحماية من النحر، والتفتيش بعد السيول الكبيرة.</li>
+    <li>المنحدرات: مراقبة ثبات السفوح وكفاءة تصريف المياه.</li>
+    <li>السبخات: الفحص الدوري للطلاء ونظام الحماية من التآكل.</li>
+    <li>الاستفادة من 10 قطاعات منخفضة الخطر على خط شرق–غرب في مواقع الدعم والصيانة.</li></ul></div>
+  <div class="glass" style="width:auto"><h2>حدود الدراسة</h2><ul>
+    <li>استُخلص المسار من بيانات مفتوحة، ولا يمثل المسار الرسمي.</li>
+    <li>لم تتوفر بيانات عن عمق الدفن أو وسائل الحماية القائمة، فالتقييم يخص البيئة المحيطة لا حالة الأنبوب.</li>
+    <li>اعتمدت الدراسة على التحليل المكتبي دون تحقق ميداني.</li>
+    <li>لا تُظهر دقة نموذج الارتفاع (30 م) العبّارات والمجاري الصغيرة.</li>
+    <li>صُنّف خطر السيول على خط شيبة–بقيق منخفضاً بعد فحص أكبر 31 تقاطعاً بالمرئيات الفضائية، إذ لم يظهر فيها مجرى واضح.</li></ul></div>
+</div></section>
+
+<section class="c end" data-k="end">
+  <h2 class="ch">الخلاصة</h2>
+  <p class="sub" style="margin-top:20px">تتركز المخاطر في ثلاثة نطاقات رئيسة: الرمال في الدهناء والربع الخالي، والأودية الكبرى في غرب نجد، والانحدارات في جبال الحجاز. وتوفر النتائج أساساً لترتيب أولويات المراقبة والصيانة.</p>
+  <div class="act"><button type="button" class="go" data-go="final">العودة إلى النتائج</button><button type="button" data-go="title">العودة إلى البداية</button><a href="/ar/projects/pipelines">المشروع في موقع نايف</a></div>
+  <p class="credits">نايف فوزان الشريف · جامعة أم القرى · نظم المعلومات الجغرافية<br>
+  التحليل في ArcGIS Pro وGoogle Earth Engine. البيانات: OpenStreetMap، وCopernicus DEM GLO-30، وHydroSHEDS، وSentinel-2، وERA5. المرئيات الفضائية: Esri World Imagery، بمعالجة لونية وتبسيط حول المسار. يقتصر العرض على المخاطر الطبيعية.</p>
+</section>
+</main>
+<nav id="prog" aria-label="فصول الدراسة"></nav>
+<dialog id="why" aria-label="المصدر أو التعريف" data-lenis-prevent><button type="button" class="x" aria-label="إغلاق">×</button><div id="whyT"></div></dialog>
+<template id="s-ew"><h3>طول خط شرق–غرب: 1,212 كم</h3><dl><dt>المصدر</dt><dd>بيانات OpenStreetMap المفتوحة.</dd><dt>طريقة الحساب</dt><dd>مجموع أطوال قطاعات المسار، وعددها 121 قطاعاً.</dd><dt>الحدود</dt><dd>المسار لا يمثل المسار الرسمي.</dd></dl></template>
+<template id="s-sh"><h3>طول خط شيبة–بقيق: 641.5 كم</h3><dl><dt>المصدر</dt><dd>بيانات OpenStreetMap المفتوحة.</dd><dt>طريقة الحساب</dt><dd>مجموع أطوال قطاعات المسار، وعددها 64 قطاعاً.</dd><dt>الحدود</dt><dd>المسار لا يمثل المسار الرسمي.</dd></dl></template>
+<template id="s-segs"><h3>عدد القطاعات: 185</h3><dl><dt>المصدر</dt><dd>تقسيم المسارين في ArcGIS Pro.</dd><dt>طريقة الحساب</dt><dd>قُسّم كل مسار إلى قطاعات طول كل منها 10 كم، وضُمّت المسافة المتبقية إلى القطاع الأخير من كل مسار.</dd><dd class="calc">121 + 64 = 185</dd></dl></template>
+<template id="s-w"><h3>الأوزان: 54% و30% و16%</h3><dl><dt>المصدر</dt><dd>التحليل الهرمي (AHP).</dd><dt>طريقة الحساب</dt><dd>قورنت العوامل الثلاثة زوجاً زوجاً، ثم حُوّلت المقارنات إلى نسب مجموعها 100%.</dd><dd class="calc">54 + 30 + 16 = 100</dd><dt>الحدود</dt><dd>نسبة الاتساق 0.008، والمقبول أقل من 0.10. تُستخدم الأوزان لترتيب القطاعات داخل الفئة، ولا تغيّر الفئة.</dd></dl></template>
+<template id="s-mob"><h3>83% من مواقع القياس</h3><dl><dt>المصدر</dt><dd>مرئيتا سنتينل-2 لشتاء 2021 وشتاء 2025.</dd><dt>طريقة الحساب</dt><dd>مقارنة موضع الكثبان بين المرئيتين في 6 مواقع لكل قطاع، ثم حساب نسبة المواقع التي سُجلت فيها حركة.</dd><dt>الحدود</dt><dd>يُقدَّر خطأ القياس بنحو 3 م.</dd></dl></template>
+<template id="s-rate"><h3>معدل الحركة: 4.2 متر في السنة</h3><dl><dt>المصدر</dt><dd>مرئيتا سنتينل-2 لشتاء 2021 وشتاء 2025.</dd><dt>طريقة الحساب</dt><dd>قياس إزاحة الكثبان بين المرئيتين، ثم قسمتها على عدد السنوات.</dd><dt>الحدود</dt><dd>يُقدَّر خطأ القياس بنحو 3 م. اتجاه الكثبان 149 درجة، والاتجاه المحصّل لنقل الرمال بالرياح 153 درجة.</dd></dl></template>
+<template id="s-rate2"><h3>معدل الحركة: 7.6 متر في السنة</h3><dl><dt>المصدر</dt><dd>مرئيتا سنتينل-2 لشتاء 2021 وشتاء 2025.</dd><dt>طريقة الحساب</dt><dd>الطريقة نفسها في القطاع من كيلو 140 إلى 150، وقد سُجلت الحركة في جميع مواقع القياس.</dd><dt>الحدود</dt><dd>يُقدَّر خطأ القياس بنحو 3 م.</dd></dl></template>
+<template id="s-basin"><h3>مساحة حوض التصريف: 15,882 كم²</h3><dl><dt>المصدر</dt><dd>قاعدة HydroSHEDS.</dd><dt>طريقة الحساب</dt><dd>مساحة كل الأرض التي تنتهي أمطارها إلى الوادي العابر في القطاع من كيلو 980 إلى 990.</dd></dl></template>
+<template id="s-nine"><h3>9 قطاعات</h3><dl><dt>المصدر</dt><dd>قاعدة HydroSHEDS ومسار خط شرق–غرب.</dd><dt>طريقة الحساب</dt><dd>عدد القطاعات التي تعبرها أودية مساحة حوض كل منها 1,000 كم² أو أكثر.</dd><dt>الحدود</dt><dd>لا تُظهر دقة نموذج الارتفاع العبّارات والمجاري الصغيرة.</dd></dl></template>
+<template id="s-slope"><h3>أقصى انحدار: 46.5 درجة</h3><dl><dt>المصدر</dt><dd>نموذج الارتفاع الرقمي من كوبرنيكوس بدقة 30 م.</dd><dt>طريقة الحساب</dt><dd>أكبر قيمة انحدار على امتداد المسار في القطاع من كيلو 1100 إلى 1110.</dd><dt>الحدود</dt><dd>دون تحقق ميداني.</dd></dl></template>
+<template id="s-eleven"><h3>11 قطاعاً متتالياً</h3><dl><dt>المصدر</dt><dd>نموذج الارتفاع الرقمي من كوبرنيكوس بدقة 30 م.</dd><dt>طريقة الحساب</dt><dd>القطاعات من كيلو 1050 إلى 1160 التي يبلغ أقصى انحدار في كل منها 30 درجة أو أكثر.</dd><dd class="calc">(1160 − 1050) ÷ 10 = 11</dd></dl></template>
+<template id="s-salt"><h3>نسبة السبخات: 19%</h3><dl><dt>المصدر</dt><dd>مرئيات سنتينل-2.</dd><dt>طريقة الحساب</dt><dd>مساحة السبخات المصنفة مقسومة على مساحة نطاق التحليل في القطاع، وهو 5 كم على جانبي المسار.</dd><dt>الحدود</dt><dd>دون تحقق ميداني.</dd></dl></template>
+<template id="s-vh"><h3>42 قطاعاً ضمن فئة الخطر العالي جداً</h3><dl><dt>المصدر</dt><dd>تصنيف القطاعات في ArcGIS Pro.</dd><dt>طريقة الحساب</dt><dd>تُحدَّد فئة القطاع بأعلى درجة خطر مسجلة فيه، لا بالمتوسط.</dd><dd class="calc">13 + 29 = 42</dd></dl></template>
+<template id="s-sens"><h3>1,000 محاكاة</h3><dl><dt>المصدر</dt><dd>تصنيف القطاعات.</dd><dt>طريقة الحساب</dt><dd>أُعيد التصنيف مع تغيير عتباته عشوائياً في كل مرة، ثم حُسبت نسبة المرات التي حافظ فيها كل قطاع على فئته.</dd><dt>الحدود</dt><dd>المتوسط 93% على خط شرق–غرب، و88% على خط شيبة–بقيق.</dd></dl></template>
+<template id="w-segment"><h3>القطاع</h3><p>جزء من المسار طوله 10 كم، وتُضم المسافة المتبقية إلى القطاع الأخير من كل مسار. يسمح هذا التقسيم بالمقارنة بين أجزاء المسار بالمقياس نفسه.</p></template>
+<template id="w-dem"><h3>نموذج الارتفاع الرقمي (DEM)</h3><p>شبكة من المربعات، وفي كل مربع قيمة واحدة هي ارتفاع الأرض عن سطح البحر. عرض المربع في هذه الدراسة 30 متراً.</p></template>
+<template id="w-basin"><h3>حوض التصريف</h3><p>كل الأرض التي تنتهي أمطارها إلى الوادي نفسه. كلما زادت مساحة الحوض زادت كمية المياه المحتملة عند نقطة العبور.</p></template>
+<template id="w-era5"><h3>بيانات ERA5</h3><p>سجل عالمي للطقس من المركز الأوروبي للتنبؤات الجوية متوسطة المدى، يتضمن سرعة الرياح واتجاهها كل ساعة. وهو تقدير من نموذج، وليس قياساً من محطة.</p></template>
+<template id="w-s2"><h3>سنتينل-2 (Sentinel-2)</h3><p>قمر صناعي أوروبي يصوّر سطح الأرض دورياً، ومرئياته متاحة مجاناً.</p></template>
+<template id="w-ahp"><h3>التحليل الهرمي (AHP)</h3><p>أسلوب لتحديد الأوزان: يُقارن كل عاملين معاً لتحديد الأهم وبأي مقدار، ثم تُحوَّل المقارنات إلى نسب مجموعها 100%.</p></template>
+<template id="w-cr"><h3>نسبة الاتساق</h3><p>تقيس مدى خلو المقارنات من التناقض. القيمة المقبولة أقل من 0.10.</p></template>
+<template id="w-index"><h3>المؤشر المركب</h3><p>قيمة تجمع درجات السيول والرمال والتضاريس بأوزانها. تُستخدم لترتيب القطاعات داخل الفئة الواحدة، ولا تغيّر الفئة.</p></template>
+<template id="w-sabkha"><h3>السبخة</h3><p>أرض مستوية مالحة، والمياه الجوفية فيها قريبة من السطح.</p></template>
+<template id="w-sens"><h3>تحليل الحساسية</h3><p>إعادة الحساب مرات كثيرة مع تغيير العتبات، لمعرفة مدى ثبات النتائج.</p></template>
+<template id="w-flowdir"><h3>اتجاه الجريان (Flow Direction)</h3><p>اتجاه انتقال المياه من كل خلية إلى الخلية المجاورة ذات أشد انحدار نحو الأسفل، محسوباً من نموذج الارتفاع.</p></template>
+
+<script src="lenis.min.js"></script>
+<script>
+// Smooth scrolling. If the library cannot load, the page scrolls natively.
+try { window.lenis = new Lenis({ autoRaf: true, anchors: true }); } catch (e) {}
+</script>
+<script>
+{
+const $ = q => document.querySelector(q);
+// ---------------------------------------------------------------- where each figure comes from, and what a word means
+const box = $('#why'); let from = null;
+const open = (b, h) => { from = b; $('#whyT').innerHTML = h; box.showModal(); window.lenis?.stop(); };
+document.addEventListener('click', e => { const b = e.target.closest('[data-src],[data-word]'); if (!b) return; const t = document.getElementById(b.dataset.src ? 's-' + b.dataset.src : 'w-' + b.dataset.word); if (t) open(b, t.innerHTML); });
+box.addEventListener('click', e => { if (e.target === box || e.target.closest('.x')) box.close(); }); box.addEventListener('close', () => { window.lenis?.start(); from?.focus({ preventScroll: true }); });
+// plain anchors do the work of the buttons when there is no 3D
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b && document.body.classList.contains('plain')) $(`[data-k=${b.dataset.go}]`).scrollIntoView({ block: 'start' }); });
+}
+</script>
+<script type="importmap">{"imports":{"three":"./three.min.js"}}</script>
+<script type="module">
+{
+const $ = s => document.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small = innerWidth < 700;
+const lerp = (a, b, t) => a + (b - a) * t, clamp = (t, a = 0, b = 1) => Math.max(a, Math.min(b, t)), ss = t => t * t * (3 - 2 * t);
+const n0 = v => Number(v).toLocaleString('en-US', { maximumFractionDigits: 1 });
+const CLS = ['#6fb27a', '#f0c75e', '#ee8449', '#d2352b'], CLN = ['منخفض', 'متوسط', 'عالٍ', 'عالٍ جداً'];
+const CIX = { Low: 0, Moderate: 1, High: 2, 'Very High': 3 };
+
+// ---------------------------------------------------------------- loading, with a true percentage of bytes
+const SIZES = {"dahna.jpg": 562702, "dahna_d.png": 37934, "dahna_h.png": 472338, "overview.jpg": 1324515, "overview_h.png": 1452835, "sabkha.jpg": 655493, "sabkha_d.png": 34389, "sabkha_h.png": 384466, "shaybah.jpg": 712349, "shaybah_d.png": 58337, "shaybah_h.png": 507843, "slope.jpg": 722126, "slope_d.png": 1151703, "slope_h.png": 945963, "valley.jpg": 645388, "valley_d.png": 651369, "valley_h.png": 318690};
+const STN = ['dahna', 'shaybah', 'valley', 'slope', 'sabkha'];
+const CORE = ['overview.jpg', 'overview_h.png'], total = CORE.reduce((a, n) => a + SIZES[n], 0); let got = 0;   // the percentage counts these two; stations arrive later
+const show = () => { const e = $('#lp'); if (e) e.textContent = Math.min(99, Math.round(got / total * 100)) + '%'; };
+async function grab(url) {
+  const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status);
+  if (!r.body) { const b = await r.blob(); got += SIZES[url] || 0; show(); return b; }
+  const rd = r.body.getReader(), parts = [];
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; show(); }
+  return new Blob(parts, { type: url.endsWith('.jpg') ? 'image/jpeg' : 'image/png' });
+}
+const img = b => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = URL.createObjectURL(b); });
+const loadAll = async names => { const out = {}; await Promise.all(names.map(async n => { out[n] = await img(await grab(n)); })); return out; };
+
+// The text can always be read, even without 3D
+function plain(why) { document.body.classList.add('plain'); $('#loader')?.remove(); const p = document.createElement('p'); p.className = 'why3d'; p.textContent = why; $('#story').prepend(p); }
+let D, IM, THREE;
+try { THREE = await import('three'); } catch (e) { plain('تعذّر تحميل العرض ثلاثي الأبعاد. النص والنتائج كاملة أدناه.'); throw e; }
+try {
+  D = await (await fetch('data.json')).json();
+  IM = await loadAll(CORE);
+} catch (e) { plain('تعذّر تحميل الخريطة. النص كامل أدناه، ويمكن تحديث الصفحة لإعادة المحاولة.'); throw e; }
+
+// ---------------------------------------------------------------- renderer
+let renderer; try { renderer = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { plain('المتصفح لا يدعم العرض ثلاثي الأبعاد. النص والنتائج كاملة أدناه.'); throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+const camera = new THREE.PerspectiveCamera(42, 1, 0.05, 300);
+const T = { value: 0 }, FOG = { value: new THREE.Color() }, FN = { value: 10 }, FF = { value: 60 };
+const tex = (i, srgb) => { const t = new THREE.Texture(i); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 8; t.needsUpdate = true; return t; };
+
+const VERT = `varying vec2 vUv; varying float vD; varying vec3 vP;
+void main(){ vUv = uv; vP = position; vec4 mv = modelViewMatrix * vec4(position, 1.); vD = -mv.z; gl_Position = projectionMatrix * mv; }`;
+const FRAG = `uniform sampler2D uBase, uData; uniform float uTime, uFlow, uSand, uSalt, uSteep, uDim, uFN, uFF, uNight; uniform vec3 uFog;
+varying vec2 vUv; varying float vD; varying vec3 vP;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
+float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
+void main(){
+  vec3 col = texture2D(uBase, vUv).rgb;
+  vec3 d = texture2D(uData, vUv).rgb;                       // R: distance downstream, G: channel strength, B: theme layer
+  float g = dot(col, vec3(.3,.59,.11));
+  col = mix(col, vec3(pow(g,1.25)) * vec3(.17,.27,.42), uNight);      // night grade for the kingdom map
+  col *= 1. - uDim * .55;
+  float inside = step(.12, d.b);
+  col = mix(col, col * vec3(1.10,.97,.80) + vec3(.02,.01,0.), uSand * smoothstep(.5,.75,d.b));
+  col = mix(col * (1. - .35*uSalt*(1.-smoothstep(.86,.95,d.b))), vec3(.93,.95,.90), uSalt * .78 * smoothstep(.86,.95,d.b));
+  float s = d.b * 60.;
+  vec3 sc = mix(vec3(.94,.64,.29), vec3(.85,.26,.18), smoothstep(27.,31.,s));
+  col = mix(col, sc * (.35 + 1.1*g), uSteep * smoothstep(13.,16.,s) * .86);
+  if (uFlow > 0.) {
+    float ph = fract(d.r * PATH + uTime * .32);
+    float pulse = smoothstep(.55,.97,ph) * (1. - smoothstep(.97,1.,ph));
+    vec3 w = vec3(.36,.74,.98);
+    col = mix(col, w * .8, uFlow * d.g * .62);
+    col += w * pulse * d.g * uFlow * 1.35;
+  }
+  col = mix(col, uFog, smoothstep(uFN, uFF, vD));
+  vec2 e = min(vUv, 1. - vUv); float n = noise(vUv * 9.) * .07 + noise(vUv * 31.) * .025;
+  float a = smoothstep(.015 + n, .17 + n, min(e.x, e.y * .9));
+  gl_FragColor = vec4(col, a);
+  #include <colorspace_fragment>
+}`;
+
+// ---------------------------------------------------------------- one scene per station, plus the kingdom map
+const blank = (() => { const c = document.createElement('canvas'); c.width = c.height = 2; const t = new THREE.CanvasTexture(c); return t; })();
+function heights(im) {
+  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d', { willReadFrequently: true });
+  x.drawImage(im, 0, 0); const p = x.getImageData(0, 0, c.width, c.height).data, a = new Float32Array(c.width * c.height);
+  for (let i = 0; i < a.length; i++) a[i] = (p[i * 4] * 256 + p[i * 4 + 1]) / 10;   // decimetres in two channels -> metres
+  return { a, w: c.width, h: c.height };
+}
+function makeScene(name, W, H, yk, base, data, path) {
+  const hm = heights(base.h), scene = new THREE.Scene();
+  const at = (x, z) => {
+    const c = clamp((x / W + .5) * hm.w - .5, 0, hm.w - 1.001), r = clamp((z / H + .5) * hm.h - .5, 0, hm.h - 1.001), i = c | 0, j = r | 0, u = c - i, v = r - j, k = j * hm.w + i;
+    return ((hm.a[k] * (1 - u) + hm.a[k + 1] * u) * (1 - v) + (hm.a[k + hm.w] * (1 - u) + hm.a[k + hm.w + 1] * u) * v) * yk;
+  };
+  const sx = small ? 240 : 500, geo = new THREE.PlaneGeometry(W, H, sx, Math.round(sx * H / W)); geo.rotateX(-Math.PI / 2);
+  const p = geo.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, at(p.getX(i), p.getZ(i)));
+  const U = { uBase: { value: tex(base.i, true) }, uData: { value: data ? tex(data, false) : blank }, uTime: T, uFog: FOG, uFN: FN, uFF: FF, uFlow: { value: 0 }, uSand: { value: 0 }, uSalt: { value: 0 }, uSteep: { value: 0 }, uDim: { value: 0 }, uNight: { value: 0 } };
+  scene.add(new THREE.Mesh(geo, new THREE.ShaderMaterial({ uniforms: U, vertexShader: VERT, fragmentShader: FRAG.replace('PATH', (path / 7).toFixed(2)), transparent: true })));
+  return { name, W, H, at, U, scene, ribbons: [] };
+}
+// The pipeline: a ribbon lying on the terrain, one colour per sector
+function ribbon(S, segs, half, step, lift) {
+  const P = [], pos = [], off = [], side = [], dist = [], col = [], idx = [], rng = [], c = new THREE.Color();
+  let L = 0;
+  segs.forEach(s => { const q = s.p, L0 = L; for (let i = 0; i < q.length - 1; i++) { const l = Math.hypot(q[i + 1][0] - q[i][0], q[i + 1][1] - q[i][1]), n = Math.max(1, Math.ceil(l / step));
+    for (let k = 0; k <= n; k++) { if (k === n && i < q.length - 2) continue; P.push([lerp(q[i][0], q[i + 1][0], k / n), lerp(q[i][1], q[i + 1][1], k / n), L + l * k / n, s.c]); } L += l; } rng.push([L0, L]); });
+  P.forEach((a, i) => { const b = P[Math.max(0, i - 2)], e = P[Math.min(P.length - 1, i + 2)]; let tx = e[0] - b[0], tz = e[1] - b[1]; const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l;
+    c.set(CLS[CIX[a[3]]]);
+    for (const sd of [-1, 0, 1]) { pos.push(a[0], S.at(a[0], a[1]) + lift, a[1]); off.push(-tz * sd, tx * sd); side.push(sd); dist.push(a[2] / L); col.push(c.r, c.g, c.b); }
+    if (i) { const o = (i - 1) * 3; for (const j of [0, 1]) idx.push(o + j, o + j + 1, o + j + 3, o + j + 1, o + j + 4, o + j + 3); } });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('off', new THREE.Float32BufferAttribute(off, 2)); g.setAttribute('side', new THREE.Float32BufferAttribute(side, 1)); g.setAttribute('dist', new THREE.Float32BufferAttribute(dist, 1)); g.setAttribute('col', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx);
+  const U = { uP: { value: 1 }, uC: { value: 0 }, uTime: T, uOp: { value: 1 }, uFog: FOG, uFN: FN, uFF: FF, uSel: { value: new THREE.Vector2(-1, -1) }, uW: { value: half } };
+  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    vertexShader: `attribute float side, dist; attribute vec2 off; attribute vec3 col; uniform float uW; uniform vec2 uSel; varying float vK; varying float vS, vL, vD; varying vec3 vC; void main(){ vS = side; vL = dist; vC = col; vK = step(uSel.x, dist) * step(dist, uSel.y); vec4 mv = modelViewMatrix * vec4(position,1.); vD = -mv.z; float w = uW * vD * (1. + vK * .9); mv = modelViewMatrix * vec4(position.x + off.x * w, position.y, position.z + off.y * w, 1.); gl_Position = projectionMatrix * mv; gl_Position.z -= .0045 * gl_Position.w; }`,
+    fragmentShader: `uniform float uP, uC, uTime, uOp, uFN, uFF; uniform vec3 uFog; varying float vS, vL, vD, vK; varying vec3 vC;
+      void main(){ if (vL > uP) discard; float s = abs(vS); float core = 1. - smoothstep(.26,.40,s), halo = pow(1. - s, 2.2);
+        vec3 c = mix(vec3(1.,.86,.60), vC, uC); float head = smoothstep(uP - .05, uP, vL) * step(uP, .999);
+        vec3 k = c * (core * .88 + halo * .42) + vec3(1.,.95,.85) * head * (core + halo);
+        float a = clamp(core + halo * .35 + head * halo + vK * halo, 0., 1.) * uOp * (1. - smoothstep(uFN * 1.2, uFF, vD));
+        gl_FragColor = vec4(k, a);
+        #include <colorspace_fragment>
+      }` }));
+  m.renderOrder = 2; S.scene.add(m); const R = { U, segs, rng: rng.map(r => [r[0] / L, r[1] / L]) }; S.ribbons.push(R); return R;
+}
+// Sand streaks: drift along the measured dune direction (azimuth in degrees), only where the sand layer says sand
+function streaks(S, dataImg, az) {
+  const c = document.createElement('canvas'); c.width = 500; c.height = 350; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(dataImg, 0, 0, 500, 350); const px = x.getImageData(0, 0, 500, 350).data;
+  const sand = (a, b) => { const i = clamp((a / S.W + .5) * 500 | 0, 0, 499), j = clamp((b / S.H + .5) * 350 | 0, 0, 349); return px[(j * 500 + i) * 4 + 2] > 150 ? 1 : 0; };
+  const N = small ? 1600 : 4200, r = az * Math.PI / 180, dx = Math.sin(r), dz = -Math.cos(r), pt = [];
+  for (let i = 0; i < N; i++) pt.push([(Math.random() - .5) * S.W * .8, (Math.random() - .5) * S.H * .8, .5 + Math.random(), .18 + Math.random() * .4]);
+  const pos = new Float32Array(N * 6), al = new Float32Array(N * 2), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('al', new THREE.BufferAttribute(al, 1));
+  const U = { uO: { value: 0 } }; const m = new THREE.LineSegments(g, new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, vertexShader: `attribute float al; varying float a; void main(){ a = al; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`, fragmentShader: `uniform float uO; varying float a; void main(){ gl_FragColor = vec4(1.,.95,.82, a * uO); }` }));
+  m.frustumCulled = false; m.renderOrder = 1; S.scene.add(m);
+  S.wind = { U, step(dt) { for (let i = 0; i < N; i++) { const q = pt[i]; q[0] += dx * q[2] * dt; q[1] += dz * q[2] * dt;
+      if (Math.abs(q[0]) > S.W * .4 || Math.abs(q[1]) > S.H * .4) { q[0] = (Math.random() - .5) * S.W * .8 - dx * 2; q[1] = (Math.random() - .5) * S.H * .8 - dz * 2; }
+      const ex = q[0] + dx * q[3], ez = q[1] + dz * q[3], o = i * 6; pos[o] = q[0]; pos[o + 1] = S.at(q[0], q[1]) + .035; pos[o + 2] = q[1]; pos[o + 3] = ex; pos[o + 4] = S.at(ex, ez) + .035; pos[o + 5] = ez;
+      const on = sand(q[0], q[1]); al[i * 2] = 0; al[i * 2 + 1] = on * .8; } g.attributes.position.needsUpdate = true; g.attributes.al.needsUpdate = true; } };
+  S.wind.step(0);
+}
+
+const SC = {}, OV = D.overview;
+{ // kingdom map: 1 unit = 100 km
+  const sc = q => q.map(s => ({ ...s, p: s.p.map(p => [p[0] / 100, p[1] / 100]) }));
+  const S = SC.ov = makeScene('ov', OV.W / 100, OV.H / 100, OV.ex / 1e5, { h: IM['overview_h.png'], i: IM['overview.jpg'] }, null, 1);
+  S.EW = ribbon(S, sc(OV.lines.EW), .0052, .05, .02); S.SH = ribbon(S, sc(OV.lines.SH), .0052, .05, .02);
+}
+// ---------------------------------------------------------------- labels
+const labels = [], esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+function label(sc, grp, html, x, z, cls = '', up = .1) { const e = document.createElement('div'); e.className = 'lab ' + cls; e.innerHTML = html; $('#labels').appendChild(e); labels.push({ e, sc, grp, v: new THREE.Vector3(x, SC[sc].at(x, z) + up, z) }); }
+OV.cities.forEach(c => label('ov', 'city', esc(c.n), c.p[0] / 100, c.p[1] / 100, 'city', .05));
+{ const p = OV.lines.SH[0].p[0]; label('ov', 'city', 'شيبة', p[0] / 100, p[1] / 100, 'city', .05); }
+// Each station loads by itself, in the order of the story, while the reader is already reading
+async function station(k) {
+  const m = D.stations[k], names = [k + '.jpg', k + '_h.png', k + '_d.png'], im = await loadAll(names);
+  await new Promise(ok => setTimeout(ok, 60));
+  const S = makeScene(k, m.W, m.H, m.ex / 1000, { h: im[names[1]], i: im[names[0]] }, im[names[2]], m.path || 1);
+  S.line = ribbon(S, m.segs, .0076, .06, .07); S.line.U.uC.value = 1;
+  if (k === 'dahna') streaks(S, im[names[2]], 149); if (k === 'shaybah') streaks(S, im[names[2]], 178);
+  renderer.compile(S.scene, camera); renderer.initTexture(S.U.uBase.value); renderer.initTexture(S.U.uData.value); SC[k] = S;
+  m.segs.forEach((s, i) => { if (i) label(k, 'km', 'كيلو ' + s.k0, s.p[0][0], s.p[0][1], '', .25); });
+  if (k === 'valley') { const s = m.segs.find(s => s.k0 === 980), a = s.p[0], b = s.p[s.p.length - 1]; label('valley', 'big', '<b>أكبر وادٍ على المسار</b>', lerp(a[0], b[0], .23), lerp(a[1], b[1], .23), '', .45); }
+}
+
+// ---------------------------------------------------------------- frames: camera [pos, target] + layer states
+const ovAt = (l, km) => { const s = OV.lines[l].find(s => km >= s.k0 && km < s.k1) || OV.lines[l].at(-1); return [s.p[0][0] / 100, s.p[0][1] / 100]; };
+const near = (l, km, h = 4.4, b = 3.6) => { const [x, z] = ovAt(l, km); return [x + .4, h, z + b - .7, x, 0, z - .9]; };
+const SKY = { night: ['#050c15', '#10263a'], cloud: ['#31475a', '#93a4b1'], gold: ['#a87b48', '#e6c99a'], burnt: ['#8f5530', '#dfae78'], blue: ['#0b2536', '#3b6a80'], dusk: ['#54443d', '#b59a84'], salt: ['#7c9094', '#d4d8cd'], green: ['#0c1f1a', '#2a4a3c'] };
+const Z = { scene: 'ov', sky: 'night', show: 1, cloud: 0, shift: 1, lift: 0, shade: .9, dim: 0, dusk: 0, night: 0, flow: 0, sand: 0, salt: 0, steep: 0, wind: 0, cls: 0, ew: 1, sh: 1, line: 1, lab: '' };
+const F = {
+  title:   { cam: [.2, 15.5, 8.6, .2, 0, .1], cloud: .3, dusk: .62, shift: 0, shade: 0, cls: 1 },
+  night:   { cam: [0, 13.5, 8, 0, 0, 0], dim: 1.68, shift: 0, shade: 0, cls: 1 },
+  ew:      { cam: [-1.2, 10.5, 8, -1.4, 0, -.3], lab: 'city', sh: 0 },
+  sh:      { cam: [5.4, 6.6, 6.2, 5.6, 0, -.2], lab: 'city' },
+  ask:     { cam: [0, 13, 7.5, .2, 0, -.2], dim: .2, lab: 'city' },
+  weights: { cam: [.6, 12, 6, .4, 0, -.4], dim: .3, cls: 1 },
+  sandT:   { cam: near('EW', 210), shift: 0, shade: 0, sky: 'night', cls: 1 },
+  dahna:   { scene: 'dahna', cam: [7.5, 5.2, 10.5, -.6, 0, -1.2], sky: 'gold', sand: .5, lab: 'km' },
+  drift:   { scene: 'dahna', cam: [-5.6, 2.5, 5.6, 1.6, .5, -1.6], sky: 'gold', sand: .75, wind: 1, dim: .12 },
+  seaT:    { cam: near('SH', 150), shift: 0, shade: 0, cls: 1 },
+  shaybah: { scene: 'shaybah', cam: [5.8, 3.1, 7.6, -1.5, .3, -1.4], sky: 'burnt', sand: .4, wind: .9, lab: 'km' },
+  valT:    { cam: near('EW', 980), shift: 0, shade: 0, cls: 1 },
+  valley:  { scene: 'valley', cam: [3.4, 8.2, 11, .4, 0, -1], sky: 'blue', flow: .35, lab: 'big' },
+  flow:    { scene: 'valley', cam: [6.6, 2.7, 6.2, -.8, .2, -1.4], sky: 'blue', flow: 1, dim: .5 },
+  slopeT:  { cam: near('EW', 1100), shift: 0, shade: 0, cls: 1 },
+  slope:   { scene: 'slope', cam: [-8.5, 5.6, 7.5, 1.5, 1.2, -1.2], sky: 'dusk', lab: 'km' },
+  steep:   { scene: 'slope', cam: [2.2, 11.5, 9.5, -.3, .6, -.6], sky: 'dusk', steep: 1, dim: .15 },
+  saltT:   { cam: near('SH', 430), shift: 0, shade: 0, cls: 1 },
+  sabkha:  { scene: 'sabkha', cam: [1.5, 9.5, 10.5, .2, 0, -.8], sky: 'salt', salt: .85, lab: 'km' },
+  final:   { cam: [.7, 13.5, 7.5, .7, 0, .1], cls: 1, shift: 0, shade: 0, lift: 1, lab: 'city' },
+  prio:    { cam: [-1.8, 9.6, 7, -1.6, 0, -.4], cls: 1, sh: 1, lab: 'city' },
+  trust:   { cam: [1.6, 11, 6, .8, 0, -.4], cls: 1, dim: .2 },
+  recs:    { cam: [0, 14, 7, 0, 0, 0], sky: 'green', cls: 1, dim: .65, shift: 0, shade: 0 },
+  end:     { cam: [0, 20, 10, 0, 0, 0], show: 0, cloud: .28, dusk: 1, night: 1, shift: 0, shade: 0 }
+};
+const secs = [...document.querySelectorAll('section')], KEYS = secs.map(s => ({ ...Z, ...F[s.dataset.k] }));
+// a station that has not arrived yet is held behind cloud above the kingdom map
+const FAILED = new Set(), key = i => { const a = KEYS[i]; if (SC[a.scene]) return a; let j = i; while (KEYS[j].scene !== 'ov') j--; return FAILED.has(a.scene) ? { ...KEYS[j], shade: .9, shift: 1 } : { ...KEYS[j], cloud: .8, shade: .9, shift: 1, lab: '' }; };
+// the chapters, always in reach
+const CH = [['title', 'المنهجية', 'ask'], ['sandT', 'الرمال'], ['valT', 'السيول'], ['slopeT', 'الانحدارات'], ['saltT', 'السبخات'], ['final', 'النتيجة']].map(([k, n, to = k]) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<i></i><span>${n}</span>`; b.addEventListener('click', () => goTo(to)); $('#prog').append(b); return { b, bar: b.firstChild, at: secs.findIndex(s => s.dataset.k === k), was: -1 }; });
+const goTo = k => { const i = secs.findIndex(s => s.dataset.k === k), y = i ? mid[i] : 0; if (window.lenis) lenis.scrollTo(y, { duration: RM ? 0 : 1.6, immediate: RM }); else scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' }); secs[i].tabIndex = -1; secs[i].focus({ preventScroll: true }); };
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => goTo(b.dataset.go)));
+const NUM = ['show', 'cloud', 'shift', 'lift', 'shade', 'dim', 'dusk', 'night', 'flow', 'sand', 'salt', 'steep', 'wind', 'cls', 'ew', 'sh'];
+let mid = [], tops = [], vw = 1, vh = 1;
+function measure() {   // layout is read here only, never inside the frame loop
+  vw = innerWidth; vh = innerHeight; renderer.setSize(vw, vh, false); camera.aspect = vw / vh; camera.fov = vw < 700 ? 56 : 42; camera.updateProjectionMatrix();
+  { const w = $('.pin .wide'); w.style.setProperty('--ptop', Math.max(vw < 700 ? 62 : 8, vh - w.offsetHeight - (vw < 700 ? vh * .03 : 74)) + 'px'); }
+  tops = secs.map(s => [s.offsetTop, s.offsetHeight]); mid = tops.map(([t, h], i) => vw <= 700 && !/(^| )(c|pin)( |$)/.test(secs[i].className) ? t + h - vh : t + h / 2 - vh / 2);   // on phones the text sits at the bottom of its section
+}
+addEventListener('resize', measure); document.fonts?.ready.then(measure); measure();
+
+const dive = (c, k, up) => { const p = [lerp(c[3], c[0], k), Math.max(.5, c[1] * k + up), lerp(c[5], c[2], k)]; return [...p, c[3], c[4], c[5]]; };
+function stateAt(y) {
+  let i = 0; while (i < mid.length - 1 && y > mid[i + 1]) i++;
+  const end = i === KEYS.length - 1, a = key(i), b = end ? a : key(i + 1);
+  const h = tops[i][1] / vh, g = tops[Math.min(i + 1, tops.length - 1)][1] / vh;             // taller sections hold longer
+  const span = mid[i + 1] - mid[i] || 1, ha = clamp((h - .55) * .36 * vh / span, .12, .42), hb = clamp((g - .55) * .36 * vh / span, .12, .42);
+  const t = b === a ? 0 : clamp((y - mid[i]) / span); let q = clamp((t - ha) / Math.max(.05, 1 - ha - hb)); if (RM) q = q < .5 ? 0 : 1;
+  const e = ss(q), o = { i: q < .5 ? i : Math.min(i + 1, KEYS.length - 1), swap: 0 };
+  for (const k of NUM) o[k] = lerp(a[k], b[k], e);
+  const s = q < .5 ? a : b; o.scene = s.scene; o.lab = Math.abs(q - .5) > .28 ? s.lab : '';
+  if (a.scene !== b.scene) {                                                                  // dive through cloud, change scene, come out above the next one
+    o.swap = ss(clamp(1 - Math.abs(q - .5) / .42)); const f = ss(q < .5 ? q * 2 : q * 2 - 1);
+    const A = a.cam, B = b.cam, aD = dive(A, .5, 0), bH = dive(B, 1.7, 5); o.cam = (q < .5 ? A : bH).map((v, j) => lerp(v, (q < .5 ? aD : B)[j], f));
+    for (const k of ['flow', 'sand', 'salt', 'steep', 'wind', 'cls', 'night', 'dim']) o[k] = s[k];
+  } else o.cam = a.cam.map((v, j) => lerp(v, b.cam[j], e));
+  if (pickAt) { if (secs[o.i].dataset.k !== 'final') clearPick(); else { o.cam = o.cam.map((v, j) => lerp(v, pickAt[j], ss(clamp(1 - Math.abs(y - mid[o.i]) / (vh * .62)) ** .35))); o.lab = 'pick'; } }
+  o.sky = [SKY[a.sky], SKY[b.sky], e];
+  return o;
+}
+let pickAt = null, clearPick = () => {};
+const part = (key, y) => { const j = secs.findIndex(s => s.dataset.k === key), [t, h] = tops[j]; return clamp((y + vh * .85 - t) / (h * .72)); };   // progress through a section
+
+// ---------------------------------------------------------------- frame loop
+const cP = new THREE.Vector3(), cT = new THREE.Vector3(), v = new THREE.Vector3(), c1 = new THREE.Color(), c2 = new THREE.Color(), top = new THREE.Color(), bot = new THREE.Color();
+const clouds = [...document.querySelectorAll('#clouds img')], CP = [[-34, -18, 1.1], [16, 22, 1.2], [-18, 40, 1], [22, -30, 1.15], [-6, 4, 1.35]];
+let slow = 0, cur = '', lift = 0, shift = 1, dot = -1, last = performance.now(), css = {};
+const put = (el, k, val, id) => { if (css[id] !== val) { css[id] = val; el.style[k] = val; } };
+const hexmix = (p, q, t, out) => out.lerpColors(c1.set(p), c2.set(q), t);
+function frame(now) {
+  requestAnimationFrame(frame);
+  const raw = now - last, dt = Math.min(.05, raw / 1000); last = now;
+  slow = raw > 30 && raw < 200 ? slow + 1 : Math.max(0, slow - .5); if (slow > 45 && renderer.getPixelRatio() > 1) { renderer.setPixelRatio(1); renderer.setSize(vw, vh, false); slow = -1e9; }   // weak graphics card: fewer pixels, same motion
+  if (!RM) T.value += dt;
+  const y = window.lenis ? lenis.scroll : scrollY, o = stateAt(y), S = SC[o.scene];
+  // camera: eases towards its frame; jumps only while the clouds cover the scene
+  const k = RM || cur !== o.scene ? 1 : 1 - Math.exp(-dt * (pickAt ? 2.6 : 6)); cur = o.scene;
+  v.fromArray(o.cam, 0); cP.lerp(v, k); v.fromArray(o.cam, 3); cT.lerp(v, k);
+  const back = vw < 700 ? (o.scene === 'ov' ? 1.5 : 1.12) : 1; camera.position.copy(cP).sub(cT).multiplyScalar(back).add(cT);
+  const floor = S.at(camera.position.x, camera.position.z) + (o.scene === 'ov' ? .3 : .5); if (camera.position.y < floor) camera.position.y = floor;
+  camera.lookAt(cT); shift = lerp(shift, o.shift, k); lift = lerp(lift, o.lift, k);
+  if (vw < 700) camera.setViewOffset(vw, vh, 0, vh * (.2 * shift + .2 * lift), vw, vh); else camera.setViewOffset(vw, vh, vw * .15 * shift, vh * .2 * lift, vw, vh);
+  // sky, fog, veil
+  const [sa, sb, e] = o.sky; hexmix(sa[0], sb[0], e, top); hexmix(sa[1], sb[1], e, bot); FOG.value.copy(bot);
+  put($sky, 'background', `linear-gradient(#${top.getHexString()},#${bot.getHexString()} 72%)`, 'sky');
+  const dist = camera.position.distanceTo(cT); FN.value = dist * 1.05; FF.value = dist * 2.7 + 3;
+  // layers
+  const U = S.U; U.uDim.value = o.dim; U.uNight.value = o.night; U.uFlow.value = o.flow; U.uSand.value = o.sand; U.uSalt.value = o.salt; U.uSteep.value = o.steep;
+  if (o.scene === 'ov') { const ids = secs[o.i].dataset.k;
+    S.EW.U.uP.value = o.ew * (ids === 'ew' || ids === 'night' ? part('ew', y) : 1); S.SH.U.uP.value = o.sh > 0 ? (ids === 'sh' || ids === 'ew' ? part('sh', y) : ids === 'night' ? 0 : 1) : 0; S.EW.U.uC.value = S.SH.U.uC.value = o.cls; }
+  if (S.wind) { S.wind.U.uO.value = o.wind; if (o.wind > .01 && !RM) S.wind.step(dt); }
+  put($gl, 'opacity', o.show.toFixed(3), 'gl'); put($shade, 'opacity', (o.shade * (1 - o.swap)).toFixed(3), 'sh');
+  put($dusk, 'opacity', o.dusk.toFixed(3), 'dk');
+  put($veil, 'background', '#' + bot.getHexString(), 'vb'); put($veil, 'opacity', ss(clamp((o.swap - .45) / .5)).toFixed(3), 'vo');
+  const cv = Math.max(o.cloud, o.swap), sp = 1 - cv;
+  clouds.forEach((im, j) => { const [x, yy, s] = CP[j], d = j % 2 ? 1 : -1; put(im, 'opacity', Math.min(1, cv * 1.3).toFixed(3), 'co' + j); if (cv > .001) im.style.transform = `translate3d(${x + d * sp * 60}vw,${yy + sp * 14}vh,0) scale(${s * (1 + sp * .7)})`; });
+  if (o.show > .003) renderer.render(S.scene, camera);
+  // labels
+  for (const l of labels) { const on = l.sc === o.scene && l.grp === o.lab; if (on || l.on) v.copy(l.v).project(camera);
+    const vis = on && v.z < 1 && v.x > -.96 && v.x < (o.shift > .5 && vw > 700 ? .02 : .96) && Math.abs(v.y) < .92; if (vis !== l.on) { l.on = vis; l.e.classList.toggle('on', vis); }
+    if (vis) l.e.style.transform = `translate(${((v.x + 1) / 2 * vw).toFixed(1)}px,${((1 - v.y) / 2 * vh).toFixed(1)}px) translate(-50%,-100%)`; }
+  if (dot !== o.i) { dot = o.i; let on = 0; CH.forEach((c, j) => { if (c.at <= dot) on = j; }); CH.forEach((c, j) => j === on ? c.b.setAttribute('aria-current', 'true') : c.b.removeAttribute('aria-current')); }
+  CH.forEach((c, j) => { const a = j ? mid[c.at] : 0, b = j < CH.length - 1 ? mid[CH[j + 1].at] : mid[mid.length - 1], q = Math.round(clamp((y - a) / (b - a)) * 200) / 200; if (q !== c.was) { c.was = q; c.bar.style.transform = `scaleX(${q})`; } });
+}
+const $sky = $('#sky'), $gl = $('#gl'), $shade = $('#shade'), $veil = $('#veil'), $dusk = $('#dusk');
+for (const S of Object.values(SC)) renderer.compile(S.scene, camera);
+for (const S of Object.values(SC)) for (const t of [S.U.uBase.value, S.U.uData.value]) renderer.initTexture(t);   // upload now, so no hitch later
+
+// ---------------------------------------------------------------- the two bands of sectors
+const HZ = { flood: 'السيول', sand: 'الرمال', terrain: 'المنحدرات', sabkha: 'السبخات' }, LNN = { EW: 'شرق–غرب', SH: 'شيبة–بقيق' };
+const pickLab = (() => { const p = OV.lines.EW[20].p[0]; label('ov', 'pick', '', p[0] / 100, p[1] / 100, '', .12); return labels[labels.length - 1]; })();
+// sectors that also have their own 3D station further up the story
+const near3D = (l, a) => l === 'EW' ? (a >= 200 && a < 230 ? 'dahna' : a >= 970 && a < 1000 ? 'valley' : a >= 1090 && a < 1120 ? 'slope' : '') : (a >= 130 && a < 170 ? 'shaybah' : a >= 420 && a < 440 ? 'sabkha' : '');
+const cellsOff = () => document.querySelectorAll('.cells .on').forEach(e => e.classList.remove('on'));
+let chosen = null;
+clearPick = () => { pickAt = null; chosen = null; SC.ov.EW.U.uSel.value.set(-1, -1); SC.ov.SH.U.uSel.value.set(-1, -1); cellsOff(); $('#pick').textContent = HINT; for (const q of ['#back', '#go3d', '#pv', '#nx']) $(q).hidden = true; };
+const HINT = 'اختر قطاعاً من الشريط لعرض موقعه على الخريطة وبياناته.';
+function tell(l, j) {
+  const A = D.strip[l], s = A[j], hz = s[3].split('+').map(x => HZ[x]).filter(Boolean).join(' و'); cellsOff(); $('#b' + l).children[j].classList.add('on');
+  const txt = `${LNN[l]}، من كيلو ${s[0]} إلى ${n0(s[1]).replace(',', '')}. فئة الخطر: ${CLN[s[2]]}${hz ? '. الخطر الغالب: ' + hz : ''}. ترتيب الأولوية: ${s[4]} من ${A.length}.`;
+  $('#pick').textContent = txt; $('#b' + l).setAttribute('aria-valuenow', j + 1); $('#b' + l).setAttribute('aria-valuetext', txt);
+}
+function fly(l, j) {
+  chosen = [l, j]; tell(l, j); const s = D.strip[l][j], q = OV.lines[l][j].p, a = q[0], b = q[q.length - 1], x = (a[0] + b[0]) / 200, z = (a[1] + b[1]) / 200;
+  pickAt = [x, 5, z + 3.4, x, 0, z]; SC.ov.EW.U.uSel.value.set(-1, -1); SC.ov.SH.U.uSel.value.set(-1, -1); SC.ov[l].U.uSel.value.fromArray(SC.ov[l].rng ? SC.ov[l].rng[j] : [-1, -1]);
+  pickLab.v.set(x, SC.ov.at(x, z) + .12, z); pickLab.e.innerHTML = `<b>من كيلو ${s[0]} إلى ${n0(s[1]).replace(',', '')}</b>`;
+  const k = near3D(l, s[0]), g = $('#go3d'); g.hidden = !k || FAILED.has(k); g.dataset.to = k; $('#back').hidden = $('#pv').hidden = $('#nx').hidden = false; $('#pv').disabled = !j; $('#nx').disabled = j === D.strip[l].length - 1;
+}
+function band(l) {
+  const box = $('#b' + l), A = D.strip[l]; box.innerHTML = A.map(s => `<i style="--w:${s[1] - s[0]};--c:${CLS[s[2]]}"></i>`).join('');
+  const by = e => { const r = box.getBoundingClientRect(), km = clamp((r.right - e.clientX) / r.width, 0, .9999) * A[A.length - 1][1]; return A.findIndex(s => km < s[1]); };   // km 0 is on the right
+  box.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !chosen) tell(l, by(e)); });
+  box.addEventListener('pointerleave', () => { if (chosen) tell(...chosen); else { cellsOff(); $('#pick').textContent = HINT; } });
+  box.addEventListener('click', e => fly(l, by(e)));
+  box.addEventListener('keydown', e => { const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (d) { e.preventDefault(); fly(l, clamp((chosen && chosen[0] === l ? chosen[1] : -1) + d, 0, A.length - 1)); } });
+}
+band('EW'); band('SH'); $('#pick').textContent = HINT;
+$('#back').addEventListener('click', clearPick); $('#pv').addEventListener('click', () => fly(chosen[0], chosen[1] - 1)); $('#nx').addEventListener('click', () => fly(chosen[0], chosen[1] + 1));
+$('#go3d').addEventListener('click', e => { const i = secs.findIndex(x => x.dataset.k === e.currentTarget.dataset.to); if (window.lenis) lenis.scrollTo(mid[i], { immediate: true }); else scrollTo(0, mid[i]); });
+
+measure(); cP.fromArray(KEYS[0].cam, 0); cT.fromArray(KEYS[0].cam, 3);
+requestAnimationFrame(frame);
+$('#lp').textContent = '100%'; $('#loader').style.opacity = 0; setTimeout(() => $('#loader').remove(), 950);
+new ResizeObserver(measure).observe($('.bandbox'));   // the panel grows when a sector is chosen
+window.__ready = true;
+(async () => { for (const k of STN) try { await station(k); } catch (e) { console.warn(k, e); FAILED.add(k); if ($('#go3d').dataset.to === k) $('#go3d').hidden = true; secs.forEach((x, i) => { if (KEYS[i].scene === k) x.firstElementChild.insertAdjacentHTML('beforeend', '<p class=note>تعذّر تحميل التضاريس لهذا القطاع. يمكن متابعة قراءة الدراسة.</p>'); }); measure(); } window.__all = true; })();
+}
+</script>
+</body>
+</html>

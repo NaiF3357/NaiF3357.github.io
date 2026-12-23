@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://naif3357.github.io/sitemap.xml
