@@ -1,6 +1,6 @@
-:HL["/_next/static/chunks/1c1c00vbpe1ie.css","style"]
-:HL["/_next/static/media/alexandria_arabic.p.15gko1wbbmx8e.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/chunks/3ahc3jlewcgtz.css","style"]
 :HL["/_next/static/media/geist_latin.p.20f3xrkj613ah.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/noto_naskh_600.p.23mwkddit217p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/plex_arabic_400.p.0a8jtlzovcn2x.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/plex_arabic_500.p.2nmq8_7j2wt1h.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/plex_arabic_600.p.2jzf714wbn4iw.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -8,4 +8,4 @@
 3:[["children",{"s":{"n":"slug","t":"d","k":"wali-alahd-floods","s":[]},"h":96,"c":"$Q4"}]]
 2:[["children",{"s":"projects","h":64,"c":"$Q3"}]]
 1:[["children",{"s":{"n":"lang","t":"d","k":"ar","s":["fonts"]},"h":48,"c":"$Q2"}]]
-0:{"b":"wnpHvvWU26BpOtWak3bjn","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"ZJZK5Q8jbm2FtxroosQQ0","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
